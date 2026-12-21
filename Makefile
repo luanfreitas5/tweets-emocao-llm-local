@@ -6,7 +6,7 @@ SAMPLE_SIZE ?= 5000
 
 .DEFAULT_GOAL := help
 .PHONY: help install ollama hooks lint format typecheck security quality test smoke check hooks pre-commit \
-	update lock release docs docs-serve docs-deploy profile clean \
+	update lock export release docs docs-serve docs-deploy profile clean \
 	preprocess classify topics evaluate plot summarize pipeline sample train reproduce \
 	api mlflow mlflow-ui docker-config docker-build docker-up docker-down
 
@@ -32,6 +32,9 @@ update:  ## Atualiza dependências e o uv.lock (commite o lock)
 
 lock:  ## Regenera o uv.lock sem atualizar versões
 	$(UV) lock
+	
+export:  ## Exporta requirements.txt (para quem usa pip)
+	$(UV) export --no-hashes --frozen -o requirements.txt
 
 # --- Qualidade --------------------------------------------------------------
 lint:  ## Lint + verificação de formatação (ruff)

@@ -9,7 +9,7 @@ name = "tweets-emocao-llm-local"
 version = "0.2.0"
 description = "Análise de emoção e tópicos em ~800k tweets em pt-BR: Python calcula (BERTimbau + BERTopic), LLM local (Ollama) apenas explica."
 readme = "README.md"
-requires-python = ">=3.10,<3.14"
+requires-python = ">=3.10, <3.15"
 license = { text = "MIT" }
 authors = [{ name = "Luan Freitas", email = "luan.freitas@gmail.com" }]
 keywords = [
