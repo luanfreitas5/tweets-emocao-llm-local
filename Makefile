@@ -32,7 +32,7 @@ update:  ## Atualiza dependências e o uv.lock (commite o lock)
 
 lock:  ## Regenera o uv.lock sem atualizar versões
 	$(UV) lock
-	
+
 export:  ## Exporta requirements.txt (para quem usa pip)
 	$(UV) export --no-hashes --frozen -o requirements.txt
 
@@ -48,9 +48,13 @@ format:  ## Corrige lint e formata o código (ruff)
 typecheck:  ## Type checking estático (basedPyright) — CI
 	$(UV) run basedpyright
 
+# CVE-2026-137940 (pillow ImageMath, SIGFPE): ainda sem versão corrigida e o projeto
+# não usa ImageMath. Remover a exceção quando sair a correção (também no ci.yml).
+PIP_AUDIT_IGNORE := --ignore-vuln CVE-2026-137940
+
 security:  ## Segurança: bandit + pip-audit — CI
 	$(UV) run bandit -c pyproject.toml -r src
-	$(UV) run pip-audit
+	$(UV) run pip-audit $(PIP_AUDIT_IGNORE)
 
 quality:  ## Código morto, modernização, complexidade e docstrings — CI
 	$(UV) run vulture
